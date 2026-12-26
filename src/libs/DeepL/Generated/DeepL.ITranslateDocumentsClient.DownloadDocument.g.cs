@@ -64,6 +64,26 @@ namespace DeepL
         /// </summary>
         /// <param name="documentId"></param>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::DeepL.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> DownloadDocumentWriteToAsync(
+            string documentId,
+
+            global::DeepL.DocumentKey request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::DeepL.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Download Translated Document<br/>
+        /// Download a translated document. The document must have a status of `done`. Each<br/>
+        /// document can be downloaded only once: after a successful download DeepL deletes the<br/>
+        /// file and invalidates the `document_id`.
+        /// </summary>
+        /// <param name="documentId"></param>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::DeepL.ApiException"></exception>
